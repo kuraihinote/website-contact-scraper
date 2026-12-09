@@ -1,0 +1,112 @@
+{
+  "name": "Website contacts (emails, phones, socials) to Google Sheets",
+  "nodes": [
+    {
+      "parameters": {
+        "height": 340,
+        "width": 700,
+        "color": 5,
+        "content": "## Website contacts (emails, phones, socials) to Google Sheets\n\nGets published emails, phones and social profiles for a list of websites with the [website-contact-scraper](https://apify.com/viable_crewel/website-contact-scraper) Actor on Apify and appends them to a Google Sheet.\n\n### Setup (about 5 minutes)\n1. Install the Apify node if needed (cloud: search **Apify** in the nodes panel; self-hosted: Settings > Community Nodes > `@apify/n8n-nodes-apify`).\n2. In **Run Apify Actor and get results**, add an *Apify API* credential (free account at apify.com; the token is under Settings > API & Integrations).\n3. Edit **Input JSON** for your own targets. All fields are listed on the Actor page.\n4. Paste your Google Sheet URL into **Append rows to Google Sheets** and connect your Google account.\n\nThe Actor is paid per result (see the Actor page for the price); new Apify accounts get free monthly credit."
+      },
+      "id": "d3976fcb-868b-5bcd-91f9-00f7e9f54d56",
+      "name": "Setup notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -400
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "64a1560d-eca7-54f0-a5f8-245f849a2935",
+      "name": "When clicking ‘Execute workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "apifyApi",
+        "resource": "Actors",
+        "operation": "Run actor and get dataset",
+        "actorId": "viable_crewel~website-contact-scraper",
+        "actorInputMode": "json",
+        "customBody": "{\n  \"startUrls\": [\n    \"apify.com\",\n    \"stripe.com\",\n    \"mozilla.org\"\n  ],\n  \"saveWebsitesWithoutContacts\": true\n}"
+      },
+      "id": "a7f52dfd-e338-5037-a02b-2cf548d1b1e7",
+      "name": "Run Apify Actor and get results",
+      "type": "@apify/n8n-nodes-apify.apify",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "url",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Sheet1"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "18dffc41-2c2a-59e5-aea0-a9b4963be3cd",
+      "name": "Append rows to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        540,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Run Apify Actor and get results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Apify Actor and get results": {
+      "main": [
+        [
+          {
+            "node": "Append rows to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

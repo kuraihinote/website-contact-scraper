@@ -99,6 +99,14 @@ curl -X POST "https://api.apify.com/v2/acts/viable_crewel~website-contact-scrape
 }
 ```
 
+## n8n workflow
+
+Ready-to-import n8n workflow using the official Apify node (`@apify/n8n-nodes-apify`):
+
+- [Website contacts (emails, phones, socials) to Google Sheets](workflows/n8n/website-contacts-to-google-sheets.json)
+
+In n8n: **Workflows > Import from file**, add your Apify API credential, then follow the sticky note. No keys are stored in the file.
+
 ## Pricing
 
 Pay per result: **$2.00 per 1,000 websites with contacts found**, plus a tiny start fee. No subscription; failed sources cost nothing. New Apify accounts get free monthly credit to try it.
